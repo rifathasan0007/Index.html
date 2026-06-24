@@ -1,42 +1,129 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Rifat FF Zone</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Esports Portal</title>
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
         body {
-            background: #111;
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
+            background: radial-gradient(circle, #1a0b2e 0%, #07020d 100%);
+            color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
         }
-        h1 {
-            color: orange;
+        .auth-container {
+            background: rgba(18, 7, 34, 0.9); padding: 30px; border-radius: 16px;
+            width: 100%; max-width: 400px; border: 2px solid #ba0cf7; text-align: center;
         }
-        .btn {
-            background:border-radius
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
+        .auth-container h2 { color: #00f2fe; margin-bottom: 20px; text-transform: uppercase; }
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 5px; color: #ba0cf7; font-size: 13px; font-weight: bold; }
+        .form-group input { width: 100%; padding: 12px; background: #090314; border: 1px solid #3d1b6d; border-radius: 8px; color: #fff; }
+        .btn-primary {
+            width: 100%; padding: 12px; background: linear-gradient(90deg, #ba0cf7, #00f2fe);
+            border: none; border-radius: 8px; color: #fff; font-weight: bold; cursor: pointer; text-transform: uppercase;
         }
+        .dashboard-container { display: none; width: 100%; max-width: 800px; text-align: center; }
+        .header h1 { background: linear-gradient(90deg, #00f2fe, #ba0cf7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+        .card { background: rgba(18, 7, 34, 0.9); padding: 25px; border-radius: 16px; border: 1px solid #3d1b6d; }
+        .fee { font-size: 36px; color: #ff0055; font-weight: bold; margin: 10px 0; }
+        .room-box { background: #090314; padding: 20px; border-radius: 10px; border: 2px dashed #ff0055; margin: 15px 0; font-size: 24px; color: #ff0055; }
+        .room-box.unlocked { border-color: #00f2fe; color: #00f2fe; }
+        .admin-panel { margin-top: 40px; background: #110524; border: 2px solid #ffaa00; border-radius: 12px; padding: 20px; width: 100%; max-width: 800px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; margin-top: 10px; }
+        th, td { padding: 10px; border-bottom: 1px solid #3d1b6d; font-size: 13px; }
+        th { color: #ffaa00; }
+        .btn-adm { padding: 5px 10px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
 
-    <h1>🔥 Rifat FF Zone 🔥</h1>
-    <p>Free Fire Tips, HUD Codes & Updates</p>
+    <!-- ১. রেজিস্ট্রেশন স্ক্রিন -->
+    <div class="auth-container" id="authWall">
+        <h2>Tournament Entry</h2>
+        <div class="form-group"><label>Your Name</label><input type="text" id="pName" placeholder="Name"></div>
+        <div class="form-group"><label>In-Game Name (IGN)</label><input type="text" id="ignName" placeholder="IGN"></div>
+        <div class="form-group"><label>Team Name</label><input type="text" id="tName" placeholder="Team Name"></div>
+        <div class="form-group"><label>WhatsApp Number</label><input type="tel" id="phone" placeholder="01XXXXXXXXX"></div>
+        <button type="button" class="btn-primary" onclick="goIn()">Register Now</button>
+    </div>
 
-    <img src="https://via.placeholder.com/300x180"
-         alt="FF Banner">
+    <!-- ২. মূল ড্যাশবোর্ড স্ক্রিন -->
+    <div class="dashboard-container" id="dashboard">
+        <div class="header">
+            <h1>Esports Arena Live</h1>
+            <p>Welcome <span id="user" style="color:#00f2fe; font-weight:bold;"></span> [Team: <span id="team" style="color:#ba0cf7; font-weight:bold;"></span>]</p>
+        </div>
 
-    <br><br>
+        <div class="grid">
+            <div class="card">
+                <h3>1. Entry Fee Payment</h3>
+                <div class="fee">৳ ২০.০০</div>
+                <p style="margin-bottom:10px; color:#ffaa00;">bKash/Nagad (Personal): 017XXXXXXXX</p>
+                <div class="form-group"><input type="tel" id="sNum" placeholder="Your BKash/Nagad Number"></div>
+                <div class="form-group"><input type="text" id="txId" placeholder="Transaction ID (TxID)"></div>
+                <button type="button" class="btn-primary" id="payBtn" onclick="sendPay()">Submit Payment Info</button>
+            </div>
 
-    <a class="btn" href="#">Latest HUD Codes</a>
+            <div class="card">
+                <h3>2. FF Room Details</h3>
+                <p id="status" style="color: #ff4444; font-weight: bold;">🔒 Room Locked! Send payment info.</p>
+                <div class="room-box" id="rBox">🔒 LOCKED</div>
+                <p id="pass" style="font-weight:bold; color:#a594bd;">Password: 🔒 LOCKED</p>
+            </div>
+        </div>
 
-    <br><br>
+        <!-- ৩. গোপন অ্যাডমিন প্যানেল -->
+        <div class="admin-panel">
+            <h3 style="color:#ffaa00; text-align:left;">⚙️ Admin Panel</h3>
+            <table>
+                <tr><th>Player</th><th>Team</th><th>Sender No</th><th>TxID</th><th>Action</th></tr>
+                <tr><td id="adP">-</td><td id="adT">-</td><td id="adN">-</td><td id="adX">-</td>
+                    <td>
+                        <button class="btn-adm" style="background:#00ffaa;" onclick="ok()">Approve</button>
+                        <button class="btn-adm" style="background:#ff4444; color:#fff;" onclick="no()">Reject</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
 
-    <p>© 2026 Rifat FF Zone</p>
-
+    <!-- জাভাস্ক্রিপ্ট লজিক (নিশ্চিত করুন এই পুরো অংশটি কপি হয়েছে) -->
+    <script>
+        var n = "", i = "", t = "";
+        function goIn() {
+            n = document.getElementById('pName').value || "Player";
+            i = document.getElementById('ignName').value || "IGN";
+            t = document.getElementById('tName').value || "No Team";
+            document.getElementById('user').innerText = n;
+            document.getElementById('team').innerText = t;
+            document.getElementById('authWall').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+        }
+        function sendPay() {
+            document.getElementById('adP').innerText = n + " (" + i + ")";
+            document.getElementById('adT').innerText = t;
+            document.getElementById('adN').innerText = document.getElementById('sNum').value || "None";
+            document.getElementById('adX').innerText = document.getElementById('txId').value || "None";
+            document.getElementById('status').innerText = "⏳ Verification Pending...";
+            document.getElementById('status').style.color = "#ffaa00";
+            document.getElementById('payBtn').innerText = "Pending...";
+            document.getElementById('payBtn').disabled = true;
+        }
+        function ok() {
+            document.getElementById('status').innerText = "✅ Payment Verified!";
+            document.getElementById('status').style.color = "#00f2fe";
+            document.getElementById('rBox').classList.add('unlocked');
+            document.getElementById('rBox').innerText = "ID: 4452109";
+            document.getElementById('pass').innerText = "Password: 2026";
+        }
+        function no() {
+            document.getElementById('status').innerText = "❌ Payment Rejected! Try again.";
+            document.getElementById('status').style.color = "#ff4444";
+            document.getElementById('payBtn').innerText = "Submit Payment Info";
+            document.getElementById('payBtn').disabled = false;
+        }
+    </script>
 </body>
 </html>
